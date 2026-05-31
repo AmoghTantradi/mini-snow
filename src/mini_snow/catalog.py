@@ -4,7 +4,8 @@ from pathlib import Path, PosixPath
 import sqlite3
 
 sqlite3.register_adapter(Path, str)
-sqlite3.register_adapter(PosixPath, str) 
+sqlite3.register_adapter(PosixPath, str)
+
 
 class Catalog:
     def __init__(self, db_path: Path):
