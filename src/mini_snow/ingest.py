@@ -21,7 +21,8 @@ def ingest_csv(
     natural recovery semantics via versioned snapshots.
     """
     file_ids: list[int] = []
-    write_path.mkdir(parents=True, exist_ok=True) 
+    write_path.mkdir(parents=True, exist_ok=True)
+
     def _flush_partition(raw_partition: pa.Table, idx: int):
 
         partition_path = write_path / f"{idx:04d}.parquet"
