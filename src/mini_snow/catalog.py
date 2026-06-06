@@ -2,9 +2,13 @@ from mini_snow.storage import PartitionFile
 from mini_snow.stats import ColumnStats
 from pathlib import Path, PosixPath
 import sqlite3
+from datetime import date, datetime
+
 
 sqlite3.register_adapter(Path, str)
 sqlite3.register_adapter(PosixPath, str)
+sqlite3.register_adapter(date, lambda d: d.isoformat())
+sqlite3.register_adapter(datetime, lambda d: d.isoformat())
 
 
 class Catalog:

@@ -7,13 +7,17 @@ from mini_snow.stats import compute_stats
 
 
 def ingest_csv(
-    catalog: Catalog, csv_path: Path, write_path: Path, partition_size: int = 50000
+    catalog: Catalog,
+    csv_path: Path,
+    write_path: Path,
+    partition_size: int = 50000,
+    delimiter: str = ",",
 ) -> list[int]:
     """Ingest a CSV into the catalog as N partitioned Parquet files.
 
     Atomicity: per-partition. Each partition's (write, stats, register) is
     atomic via register_file's internal transaction. If a partition fails
-    mid-loop, prior partitions remain registered and their Parquet files
+    mid-loop, prior partitions remain registered and their Parquet filest
     remain on disk. The catalog and filesystem may be left in an
     intermediate state; the caller should reset both before retrying.
 
@@ -33,7 +37,8 @@ def ingest_csv(
         file_id = catalog.register_file(partition_file, partition_stats)
         file_ids.append(file_id)
 
-    with pacsv.open_csv(csv_path) as reader:
+    parse_options = pacsv.ParseOptions(delimiter=delimiter)
+    with pacsv.open_csv(csv_path, parse_options=parse_options) as reader:
         current_row_count = 0
         current_rows: list[pa.RecordBatch] = []
         partition_number = 0
